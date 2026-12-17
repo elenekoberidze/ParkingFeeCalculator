@@ -55,48 +55,37 @@ Console.ForegroundColor = ConsoleColor.Green;
 switch (weekday)
 {
     case 1:
-        Console.WriteLine("You have selected Monday.");
+        Console.WriteLine("You have selected - Monday.");
         break;
     case 2:
-        Console.WriteLine("You have selected Tuesday.");
+        Console.WriteLine("You have selected - Tuesday.");
         break;
     case 3:
-        Console.WriteLine("You have selected Wednesday.");
+        Console.WriteLine("You have selected - Wednesday.");
         break;
     case 4:
-        Console.WriteLine("You have selected Thursday.");
+        Console.WriteLine("You have selected - Thursday.");
         break;
     case 5:
-        Console.WriteLine("You have selected Friday.");
+        Console.WriteLine("You have selected - Friday.");
         break;
     case 6:
-        Console.WriteLine("You have selected Saturday.");
+        Console.WriteLine("You have selected - Saturday.");
         break;
     case 7:
-        Console.WriteLine("You have selected Sunday.");
+        Console.WriteLine("You have selected - Sunday.");
         break;
     default:
         Console.WriteLine("Invalid weekday selected.");
         break;
 }
+string dayType = (weekday >= 1 && weekday <= 5) ? "Weekday" : (weekday == 6 || weekday == 7) ? "Weekend" : "Invalid";
+Console.WriteLine($"Day type: {dayType}.");
 Console.ForegroundColor = ConsoleColor.White;
 
-//Console.Write("Please enter the number of minutes parked(1-1440): ");
+Console.Write("Please enter the number of minutes parked(1-1440): ");
 
-//int minutesParked = int.TryParse(Console.ReadLine(), out int res) ? res : 0;
-//Console.ForegroundColor = ConsoleColor.Green;
-
-//{
-//    case <= 15:
-//        Console.WriteLine("Parking fee is $0.00");
-//        break;
-//    case <= 60:
-//        Console.WriteLine("Parking fee is $2.00");
-//        break;
-//    case <= 120:
-//        Console.WriteLine("Parking fee is $4.00");
-//        break;
-//    default:
-//        Console.WriteLine("Parking fee is Invalid");
-//        break;
-//}
+int minutesParked = int.TryParse(Console.ReadLine(), out int res) ? res : 0;
+Console.ForegroundColor = ConsoleColor.Green;
+double hoursParked = (double)minutesParked / 60;
+Console.WriteLine($"You have parked for {hoursParked:F1} hours.");
