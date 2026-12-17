@@ -32,9 +32,11 @@ switch(vehicleType)
         Console.WriteLine("You have selected - Truck.");
         break;
     default:
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine("Invalid vehicle type selected.");
         break;
 }
+
 decimal hourlyCharge = vehicleType switch
 {
     1 => 2.00m,
@@ -76,6 +78,7 @@ switch (weekday)
         Console.WriteLine("You have selected - Sunday.");
         break;
     default:
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine("Invalid weekday selected.");
         break;
 }
@@ -85,7 +88,41 @@ Console.ForegroundColor = ConsoleColor.White;
 
 Console.Write("Please enter the number of minutes parked(1-1440): ");
 
-int minutesParked = int.TryParse(Console.ReadLine(), out int res) ? res : 0;
+string? minutesParked = Console.ReadLine();
+
+if (int.TryParse(minutesParked, out int number) && number >= 1 && number <= 1440)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("Valid input.");
+}
+else if(int.TryParse(minutesParked, out number) && (number < 1 || number > 1440))
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("Input must be between 1 and 1440.");
+}
+else
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("All inputs must be integers.");
+}
+
 Console.ForegroundColor = ConsoleColor.Green;
-double hoursParked = (double)minutesParked / 60;
-Console.WriteLine($"You have parked for {hoursParked:F1} hours.");
+int hoursParked = number / 60;
+Console.WriteLine($"You have parked for {hoursParked} hours.");
+
+Console.ForegroundColor = ConsoleColor.White;
+Console.Write("Are you a regular customer(1-Yes/0-No)?: ");
+int isRegularCustomer = int.TryParse(Console.ReadLine(), out int res2) ? res2 : 0;
+Console.ForegroundColor = ConsoleColor.Green;
+if (isRegularCustomer == 1)
+{
+    Console.WriteLine("You are a regular customer.");
+}
+else if(isRegularCustomer == 0)
+{
+    Console.WriteLine("You are not a regular customer.");
+}
+else
+{
+    Console.WriteLine("Invalid input.");
+}
