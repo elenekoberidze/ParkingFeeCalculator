@@ -119,24 +119,24 @@ else
     Console.WriteLine("All inputs must be integers.");
 }
 
-if(number <= freeMinutes)
+Console.ForegroundColor = ConsoleColor.Green;
+int hoursParked = number / minutesPerHour;
+hoursParked = number % minutesPerHour > 0 ? hoursParked + 1 : hoursParked;
+Console.WriteLine($"You have parked for {hoursParked} hours.");
+if (number <= freeMinutes)
 {
     fee = 0;
     Console.WriteLine($"You have to pay {fee:F2} ₾.");
 }
-else if(number > freeMinutes)
+else if (number > freeMinutes)
 {
-    fee = (hourlyCharge * number) / minutesPerHour;
+    fee = hourlyCharge * hoursParked;
     Console.WriteLine($"You have to pay {fee:F2} ₾.");
 }
 else
 {
     Console.WriteLine("Invalid.");
 }
-
-Console.ForegroundColor = ConsoleColor.Green;
-int hoursParked = number / minutesPerHour;
-Console.WriteLine($"You have parked for {hoursParked} hours.");
 
 Console.ForegroundColor = ConsoleColor.White;
 Console.Write("Are you a regular customer(1-Yes/0-No)?: ");
