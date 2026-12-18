@@ -2,6 +2,18 @@
 
 Console.OutputEncoding = Encoding.UTF8;
 
+const int minutesPerHour = 60;
+const int freeMinutes = 15;
+const int nightServiceMinutes = 720;
+
+const int weekendDiscount = 50;
+const int regularCustomerDiscount = 10;
+const int electricCarDiscount = 15;
+const int maxDiscount = 70;
+
+const decimal nightSrviceFee = 3.00m;
+const decimal maxDailyFee = 20.00m;
+
 Console.ForegroundColor = ConsoleColor.White;
 Console.WriteLine(new string('-', 40));
 Console.WriteLine("\tParking Fee Calculator");
@@ -51,7 +63,7 @@ Console.ForegroundColor = ConsoleColor.White;
 
 Console.Write("Please enter a weekday (1-7): ");
 
-int weekday = Convert.ToInt32(Console.ReadLine());
+int weekday = int.TryParse(Console.ReadLine(), out int reslt) ? reslt : 0;
 Console.ForegroundColor = ConsoleColor.Green;
 
 switch (weekday)
@@ -107,22 +119,45 @@ else
 }
 
 Console.ForegroundColor = ConsoleColor.Green;
-int hoursParked = number / 60;
+int hoursParked = number / minutesPerHour;
 Console.WriteLine($"You have parked for {hoursParked} hours.");
 
 Console.ForegroundColor = ConsoleColor.White;
 Console.Write("Are you a regular customer(1-Yes/0-No)?: ");
-int isRegularCustomer = int.TryParse(Console.ReadLine(), out int res2) ? res2 : 0;
-Console.ForegroundColor = ConsoleColor.Green;
-if (isRegularCustomer == 1)
+
+bool custumerInput = int.TryParse(Console.ReadLine(), out int isRegularCustomer);
+if(!custumerInput || (isRegularCustomer != 0 && isRegularCustomer != 1))
 {
-    Console.WriteLine("You are a regular customer.");
-}
-else if(isRegularCustomer == 0)
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("Invalid input.");
+}else if(isRegularCustomer == 1)
 {
-    Console.WriteLine("You are not a regular customer.");
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("You are a regular customer");
 }
 else
 {
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("You are not a regular customer.");
+}
+
+ Console.ForegroundColor = ConsoleColor.White;
+Console.Write("Do you have an electric car?(1-Yes/0-No): ");
+
+bool input = int.TryParse(Console.ReadLine(), out int haveElectricCar);
+
+if (!input || (haveElectricCar != 0 && haveElectricCar != 1))
+{
+    Console.ForegroundColor = ConsoleColor.Red;
     Console.WriteLine("Invalid input.");
+}
+else if (haveElectricCar == 1)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("You have an electric car");
+}
+else 
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("Don't have an electric car");
 }
