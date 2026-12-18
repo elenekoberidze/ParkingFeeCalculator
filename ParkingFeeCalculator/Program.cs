@@ -13,6 +13,7 @@ const int maxDiscount = 70;
 
 const decimal nightSrviceFee = 3.00m;
 const decimal maxDailyFee = 20.00m;
+decimal fee;
 
 Console.ForegroundColor = ConsoleColor.White;
 Console.WriteLine(new string('-', 40));
@@ -118,6 +119,21 @@ else
     Console.WriteLine("All inputs must be integers.");
 }
 
+if(number <= freeMinutes)
+{
+    fee = 0;
+    Console.WriteLine($"You have to pay {fee:F2} ₾.");
+}
+else if(number > freeMinutes)
+{
+    fee = (hourlyCharge * number) / minutesPerHour;
+    Console.WriteLine($"You have to pay {fee:F2} ₾.");
+}
+else
+{
+    Console.WriteLine("Invalid.");
+}
+
 Console.ForegroundColor = ConsoleColor.Green;
 int hoursParked = number / minutesPerHour;
 Console.WriteLine($"You have parked for {hoursParked} hours.");
@@ -141,7 +157,7 @@ else
     Console.WriteLine("You are not a regular customer.");
 }
 
- Console.ForegroundColor = ConsoleColor.White;
+Console.ForegroundColor = ConsoleColor.White;
 Console.Write("Do you have an electric car?(1-Yes/0-No): ");
 
 bool input = int.TryParse(Console.ReadLine(), out int haveElectricCar);
