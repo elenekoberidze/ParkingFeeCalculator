@@ -163,7 +163,8 @@ else
     Console.ForegroundColor = ConsoleColor.Green;
     Console.WriteLine("Don't have an electric car");
 }
-
+Console.ForegroundColor = ConsoleColor.White;
+Console.WriteLine(new string('-', 40));
 if (number <= freeMinutes)
 {
     fee = 0m;
@@ -183,7 +184,6 @@ else
 
 if(number > nightServiceMinutes && number <= 1440)
 {
-    Console.ForegroundColor = ConsoleColor.Green;
     appliedNightFee = nightSrviceFee;
     fee += appliedNightFee;
     Console.WriteLine($"Night service fee applied.");
@@ -252,7 +252,6 @@ else
     Console.WriteLine("No maximum daily fee applied.");
 }
 
-Console.ForegroundColor = ConsoleColor.White;
 Console.WriteLine(new string('-', 40));
 Console.WriteLine($"Day Type: {dayType}");
 Console.WriteLine($"Charged Hours: {hoursParked}");
