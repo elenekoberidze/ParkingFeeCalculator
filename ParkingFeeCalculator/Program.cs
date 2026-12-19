@@ -13,7 +13,8 @@ const int maxDiscount = 70;
 
 const decimal nightSrviceFee = 3.00m;
 const decimal maxDailyFee = 20.00m;
-decimal fee;
+decimal fee = 0m ;
+
 
 Console.ForegroundColor = ConsoleColor.White;
 Console.WriteLine(new string('-', 40));
@@ -122,21 +123,6 @@ else
 Console.ForegroundColor = ConsoleColor.Green;
 int hoursParked = number / minutesPerHour;
 hoursParked = number % minutesPerHour > 0 ? hoursParked + 1 : hoursParked;
-Console.WriteLine($"You have parked for {hoursParked} hours.");
-if (number <= freeMinutes)
-{
-    fee = 0;
-    Console.WriteLine($"You have to pay {fee:F2} ₾.");
-}
-else if (number > freeMinutes)
-{
-    fee = hourlyCharge * hoursParked;
-    Console.WriteLine($"You have to pay {fee:F2} ₾.");
-}
-else
-{
-    Console.WriteLine("Invalid.");
-}
 
 Console.ForegroundColor = ConsoleColor.White;
 Console.Write("Are you a regular customer(1-Yes/0-No)?: ");
@@ -177,3 +163,54 @@ else
     Console.ForegroundColor = ConsoleColor.Green;
     Console.WriteLine("Don't have an electric car");
 }
+
+if (number <= freeMinutes)
+{
+    fee = 0m;
+    Console.WriteLine($"You have to pay {fee:F2} ₾.");
+}
+else if (number > freeMinutes && number <= 1440)
+{
+    fee = hourlyCharge * hoursParked;
+    Console.WriteLine($"You have to pay {fee:F2} ₾.");
+}
+else
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("Invalid.");
+}
+
+
+if(number > nightServiceMinutes && number <= 1440)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    fee += nightSrviceFee;
+    Console.WriteLine($"Night service fee applied. You have to pay {fee:F2} ₾.");
+}
+else
+{
+    Console.WriteLine("No night service fee applied.");
+}
+
+
+
+if (dayType == "Weekend")
+{
+    fee -= fee * weekendDiscount / 100m;
+    Console.WriteLine($"Weekend discount applied. You have to pay {fee:F2} ₾.");
+}
+else
+{
+    Console.WriteLine("No weekend discount applied.");
+}
+
+if (isRegularCustomer == 1)
+{
+    fee -= fee * regularCustomerDiscount / 100m;
+    Console.WriteLine($"Regular customer discount applied. You have to pay {fee:F2} ₾.");
+}
+else
+{
+    Console.WriteLine("No regular customer discount applied.");
+}
+
