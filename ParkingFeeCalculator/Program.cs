@@ -14,6 +14,8 @@ const int maxDiscount = 70;
 const decimal nightSrviceFee = 3.00m;
 const decimal maxDailyFee = 20.00m;
 decimal fee = 0m ;
+decimal basePrice = 0m;
+decimal appliedNightFee = 0m;
 
 
 Console.ForegroundColor = ConsoleColor.White;
@@ -97,7 +99,6 @@ switch (weekday)
         break;
 }
 string dayType = (weekday >= 1 && weekday <= 5) ? "Weekday" : (weekday == 6 || weekday == 7) ? "Weekend" : "Invalid";
-Console.WriteLine($"Day type: {dayType}.");
 Console.ForegroundColor = ConsoleColor.White;
 
 Console.Write("Please enter the number of minutes parked(1-1440): ");
@@ -107,7 +108,6 @@ string? minutesParked = Console.ReadLine();
 if (int.TryParse(minutesParked, out int number) && number >= 1 && number <= 1440)
 {
     Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine("Valid input.");
 }
 else if(int.TryParse(minutesParked, out number) && (number < 1 || number > 1440))
 {
@@ -167,12 +167,12 @@ else
 if (number <= freeMinutes)
 {
     fee = 0m;
-    Console.WriteLine($"You have to pay {fee:F2} ₾.");
+    basePrice = fee;
 }
 else if (number > freeMinutes && number <= 1440)
 {
     fee = hourlyCharge * hoursParked;
-    Console.WriteLine($"You have to pay {fee:F2} ₾.");
+    basePrice = fee;
 }
 else
 {
@@ -184,44 +184,15 @@ else
 if(number > nightServiceMinutes && number <= 1440)
 {
     Console.ForegroundColor = ConsoleColor.Green;
-    fee += nightSrviceFee;
-    Console.WriteLine($"Night service fee applied. You have to pay {fee:F2} ₾.");
+    appliedNightFee = nightSrviceFee;
+    fee += appliedNightFee;
+    Console.WriteLine($"Night service fee applied.");
 }
 else
 {
     Console.WriteLine("No night service fee applied.");
 }
 
-//if (dayType == "Weekend")
-//{
-//    fee -= fee * weekendDiscount / 100m;
-//    Console.WriteLine($"Weekend discount applied. You have to pay {fee:F2} ₾.");
-//}
-//else
-//{
-//    Console.WriteLine("No weekend discount applied.");
-//}
-
-//if (isRegularCustomer == 1)
-//{
-//    fee -= fee * regularCustomerDiscount / 100m;
-//    Console.WriteLine($"Regular customer discount applied. You have to pay {fee:F2} ₾.");
-//}
-//else
-//{
-//    Console.WriteLine("No regular customer discount applied.");
-//}
-
-//bool isBusorTruck = vehicleType == 3 || vehicleType == 4;
-//if (haveElectricCar == 1 && !isBusorTruck)
-//{
-//    fee -= fee * electricCarDiscount / 100m;
-//    Console.WriteLine($"Electric car discount applied. You have to pay {fee:F2} ₾.");
-//}
-//else
-//{
-//    Console.WriteLine("No electric car discount applied.");
-//}
 decimal totalDiscount = 0m;
 
 if (dayType == "Weekend")
@@ -255,19 +226,16 @@ else
 if (totalDiscount > maxDiscount)
 {
     totalDiscount = maxDiscount;
-    Console.ForegroundColor = ConsoleColor.Yellow;
     Console.WriteLine($"Total discount capped at {maxDiscount}%.");
 }
 else
 {
-    Console.WriteLine($"Total discount: {totalDiscount}%.");
+    Console.WriteLine($"No total discount.");
 }
 
 if (totalDiscount > 0)
 {
     fee -= fee * (totalDiscount / 100m);
-    Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine($"Total discount applied: {totalDiscount}%. Fee: {fee:F2} ₾.");
 }
 else
 {
@@ -277,7 +245,6 @@ else
 if (fee > maxDailyFee)
 {
     fee = maxDailyFee;
-    Console.ForegroundColor = ConsoleColor.Green;
     Console.WriteLine($"Maximum daily fee applied. You have to pay {fee:F2} ₾.");
 }
 else
@@ -286,5 +253,13 @@ else
 }
 
 Console.ForegroundColor = ConsoleColor.White;
-Console.WriteLine($"Final parking fee: {fee:F2} ₾.");
+Console.WriteLine(new string('-', 40));
+Console.WriteLine($"Day Type: {dayType}");
+Console.WriteLine($"Charged Hours: {hoursParked}");
+Console.WriteLine($"\nBase Price: {basePrice:F2} ₾");
+Console.WriteLine($"Night Service Fee: {appliedNightFee:F2} ₾");
+Console.WriteLine($"Total Discount: {totalDiscount:0}%");
+Console.WriteLine(new string('-', 40));
+Console.WriteLine($"\tFinal parking fee: {fee:F2} ₾.");
+Console.WriteLine(new string('-', 40));
 Console.WriteLine("Thank you for using the Parking Fee Calculator!");
