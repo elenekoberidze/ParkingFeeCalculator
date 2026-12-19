@@ -214,3 +214,51 @@ else
     Console.WriteLine("No regular customer discount applied.");
 }
 
+bool isBusorTruck = vehicleType == 3 || vehicleType == 4;
+if (haveElectricCar == 1 && !isBusorTruck)
+{
+    fee -= fee * electricCarDiscount / 100m;
+    Console.WriteLine($"Electric car discount applied. You have to pay {fee:F2} ₾.");
+}
+else
+{
+    Console.WriteLine("No electric car discount applied.");
+}
+
+
+
+//if(totalDiscount > maxDiscount)
+//{
+//    totalDiscount = maxDiscount;
+//    Console.WriteLine($"Total discount capped at {maxDiscount:P}.");
+//}
+//else
+//{
+//    Console.WriteLine("Total discount applied.");
+//}
+
+//if(totalDiscount > 0)
+//{
+//    fee -= fee * totalDiscount / 100m;
+//    Console.ForegroundColor = ConsoleColor.Green;
+//    Console.WriteLine($"Total discount applied: {totalDiscount:P}.");
+//}
+//else
+//{
+//    Console.WriteLine("No discounts applied.");
+//}
+
+//if (fee > maxDailyFee)
+//{
+//    fee = maxDailyFee;
+//    Console.ForegroundColor = ConsoleColor.Green;
+//    Console.WriteLine($"Maximum daily fee applied. You have to pay {fee:F2} ₾.");
+//}
+//else
+//{
+//    Console.WriteLine("No maximum daily fee applied.");
+//}
+
+//Console.ForegroundColor = ConsoleColor.White;
+//Console.WriteLine($"Final parking fee: {fee:F2} ₾.");
+//Console.WriteLine("Thank you for using the Parking Fee Calculator!");
